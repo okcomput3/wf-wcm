@@ -1,0 +1,40 @@
+[package]
+name = "wcm-tui"
+version = "0.8.0"
+edition = "2021"
+description = "Wayfire Configuration Manager - TUI & GUI Edition"
+authors = ["WCM-TUI Contributors"]
+
+[features]
+default = ["tui"]
+tui = ["ratatui", "crossterm"]
+# IMPORTANT: Explicitly listing iced/canvas here ensures it triggers
+gui = ["dep:iced", "iced/wgpu", "iced/advanced", "iced/canvas"]
+
+[dependencies]
+# XML parsing for Wayfire metadata
+quick-xml = { version = "0.37", features = ["serialize"] }
+serde = { version = "1.0", features = ["derive"] }
+
+# INI file handling
+configparser = "3.1"
+
+# File system and paths
+dirs = "5.0"
+glob = "0.3"
+
+# Error handling
+anyhow = "1.0"
+thiserror = "2.0"
+
+# TUI (optional)
+ratatui = { version = "0.29", optional = true }
+crossterm = { version = "0.28", features = ["event-stream"], optional = true }
+
+# GUI (optional)
+iced = { version = "0.13", features = ["wgpu", "advanced", "tokio", "canvas"], optional = true }
+bytemuck = { version = "1.14", features = ["derive"] }
+glam = "0.25"
+[profile.release]
+lto = true
+strip = true
